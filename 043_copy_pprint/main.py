@@ -1,4 +1,4 @@
-# 042. copy and pprint
+# 043. copy and pprint
 #
 # deepcopy and pretty-printing nested structures.
 #
@@ -9,7 +9,7 @@ import copy
 
 
 class Node:
-    def __init__(self, v, child=None):
+    def __init__(self, v: int, child: "Node | None" = None) -> None:
         self.v = v
         self.child = child
 
