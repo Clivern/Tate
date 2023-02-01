@@ -1,4 +1,4 @@
-# 031. Files and globs
+# 032. Files and globs
 #
 # shutil, glob, fnmatch, tempfile, filecmp, and linecache.
 #
