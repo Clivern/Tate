@@ -1,4 +1,4 @@
-# 057. unittest and doctest
+# 058. unittest and doctest
 #
 # TestCase and docstring examples.
 #
@@ -9,10 +9,10 @@ import unittest
 
 
 class T(unittest.TestCase):
-    def test_add(self):
+    def test_add(self) -> None:
         self.assertEqual(1 + 1, 2)
 
-    def test_raises(self):
+    def test_raises(self) -> None:
         with self.assertRaises(ZeroDivisionError):
             1 / 0
 
@@ -23,7 +23,7 @@ print(result.wasSuccessful())
 
 
 # --- doctest ---
-def add(a, b):
+def add(a: int, b: int) -> int:
     """
     >>> add(2, 3)
     5
