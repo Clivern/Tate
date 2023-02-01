@@ -5,8 +5,11 @@
 # Run: python 020_decorators/main.py
 
 # --- decorators ---
-def trace(fn):
-    def wrapper(*args, **kwargs):
+from collections.abc import Callable
+
+
+def trace[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         result = fn(*args, **kwargs)
         print(fn.__name__, args, result)
         return result
@@ -15,7 +18,7 @@ def trace(fn):
 
 
 @trace
-def add(a, b):
+def add(a: int, b: int) -> int:
     return a + b
 
 
@@ -23,9 +26,9 @@ add(2, 3)
 
 
 # --- decorator args ---
-def repeat(times):
-    def deco(fn):
-        def wrapper(*args, **kwargs):
+def repeat[**P, R](times: int) -> Callable[[Callable[P, R]], Callable[P, list[R]]]:
+    def deco(fn: Callable[P, R]) -> Callable[P, list[R]]:
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> list[R]:
             return [fn(*args, **kwargs) for _ in range(times)]
 
         return wrapper
@@ -34,7 +37,7 @@ def repeat(times):
 
 
 @repeat(3)
-def hi():
+def hi() -> str:
     return "hi"
 
 
