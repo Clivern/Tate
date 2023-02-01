@@ -29,7 +29,7 @@ print(label, "even" if n % 2 == 0 else "odd")
 
 
 # --- match ---
-def kind(x):
+def kind(x: object) -> str:
     match x:
         case 0:
             return "zero"
@@ -45,7 +45,7 @@ print(kind(0), kind(3), kind("hi"), kind(1.2))
 
 
 # --- match guard ---
-def grade(n):
+def grade(n: object) -> str:
     match n:
         case int() if n >= 90:
             return "A"
@@ -61,7 +61,10 @@ print(grade(95), grade(71), grade(10), grade("x"))
 
 
 # --- star pattern ---
-def head_tail(xs):
+from collections.abc import Sequence
+
+
+def head_tail(xs: Sequence[int]) -> tuple[int | None, list[int] | None]:
     match xs:
         case [head, *tail]:
             return head, tail
