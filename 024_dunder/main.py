@@ -6,14 +6,17 @@
 # Run: python 024_dunder/main.py
 
 # --- dunder ---
-class Bag:
-    def __init__(self, items):
-        self.items = list(items)
+from collections.abc import Iterable
 
-    def __len__(self):
+
+class Bag:
+    def __init__(self, items: Iterable[int]) -> None:
+        self.items: list[int] = list(items)
+
+    def __len__(self) -> int:
         return len(self.items)
 
-    def __add__(self, other):
+    def __add__(self, other: "Bag") -> "Bag":
         return Bag(self.items + other.items)
 
 
@@ -22,13 +25,13 @@ print(len(Bag([1, 2])), (Bag([1]) + Bag([2])).items)
 
 # --- eq hash ---
 class User:
-    def __init__(self, id):
+    def __init__(self, id: int) -> None:
         self.id = id
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         return isinstance(other, User) and self.id == other.id
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return hash(self.id)
 
 
@@ -37,14 +40,14 @@ print(User(1) == User(1), len({User(1), User(1), User(2)}))
 
 # --- repr str ---
 class Point:
-    def __init__(self, x, y):
+    def __init__(self, x: int, y: int) -> None:
         self.x = x
         self.y = y
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Point({self.x!r}, {self.y!r})"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"({self.x}, {self.y})"
 
 
@@ -54,14 +57,14 @@ print(repr(p), str(p), f"{p!r}")
 
 # --- context mgr ---
 class Tag:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
 
-    def __enter__(self):
+    def __enter__(self) -> "Tag":
         print(f"<{self.name}>")
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: object) -> bool:
         print(f"</{self.name}>")
         return False
 
@@ -80,14 +83,14 @@ print(captured)
 
 # --- iter proto ---
 class Count:
-    def __init__(self, n):
+    def __init__(self, n: int) -> None:
         self.n = n
         self.i = 0
 
-    def __iter__(self):
+    def __iter__(self) -> "Count":
         return self
 
-    def __next__(self):
+    def __next__(self) -> int:
         if self.i >= self.n:
             raise StopIteration
         self.i += 1
@@ -103,10 +106,10 @@ print(next(it), next(it), next(it, "empty"))
 
 # --- getitem ---
 class FirstLast:
-    def __init__(self, items):
-        self.items = list(items)
+    def __init__(self, items: Iterable[int]) -> None:
+        self.items: list[int] = list(items)
 
-    def __getitem__(self, i):
+    def __getitem__(self, i: int) -> int:
         if i == 0:
             return self.items[0]
         if i == -1:
@@ -120,10 +123,10 @@ print(fl[0], fl[-1])
 
 # --- call ---
 class Adder:
-    def __init__(self, n):
+    def __init__(self, n: int) -> None:
         self.n = n
 
-    def __call__(self, x):
+    def __call__(self, x: int) -> int:
         return x + self.n
 
 
