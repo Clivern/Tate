@@ -1,4 +1,4 @@
-# 041. functools
+# 042. functools
 #
 # partial, lru_cache, reduce, wraps, cache, and singledispatch. operator keys.
 #
@@ -8,7 +8,7 @@
 from functools import partial
 
 
-def power(base, exp):
+def power(base: int, exp: int) -> int:
     return base**exp
 
 
@@ -20,7 +20,7 @@ from functools import lru_cache
 
 
 @lru_cache(maxsize=32)
-def fib(n):
+def fib(n: int) -> int:
     return n if n < 2 else fib(n - 1) + fib(n - 2)
 
 
@@ -33,19 +33,21 @@ print(reduce(lambda a, b: a + b, [1, 2, 3, 4], 0))
 print(reduce(lambda a, b: a * b, range(1, 6), 1))
 
 # --- functools wraps ---
+from collections.abc import Callable
 from functools import wraps
+from typing import Any
 
 
-def deco(fn):
+def deco(fn: Callable[..., Any]) -> Callable[..., Any]:
     @wraps(fn)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
         return fn(*args, **kwargs)
 
     return wrapper
 
 
 @deco
-def greet():
+def greet() -> str:
     """say hi"""
     return "hi"
 
@@ -57,7 +59,7 @@ from functools import cache, singledispatch
 
 
 @cache
-def twice(n):
+def twice(n: int) -> int:
     return n * 2
 
 
@@ -65,12 +67,12 @@ print(twice(4))
 
 
 @singledispatch
-def dump(x):
+def dump(x: object) -> str:
     return str(x)
 
 
 @dump.register
-def _(x: int):
+def _(x: int) -> str:
     return f"int:{x}"
 
 
@@ -82,11 +84,11 @@ from functools import singledispatchmethod
 
 class Printer:
     @singledispatchmethod
-    def show(self, x):
+    def show(self, x: object) -> str:
         return f"obj:{x}"
 
     @show.register
-    def _(self, x: int):
+    def _(self, x: int) -> str:
         return f"int:{x}"
 
 
@@ -101,7 +103,7 @@ print(add(3, 4))
 
 
 class U:
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
 
 
