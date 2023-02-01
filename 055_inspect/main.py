@@ -1,4 +1,4 @@
-# 054. inspect, ast, dis
+# 055. inspect, ast, dis
 #
 # Signatures, AST, and bytecode.
 #
@@ -26,7 +26,7 @@ print(ast.literal_eval("[1, {'a': 2}]"))
 import dis
 
 
-def add(a, b):
+def add(a: int, b: int) -> int:
     return a + b
 
 
