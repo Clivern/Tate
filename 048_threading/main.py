@@ -1,4 +1,4 @@
-# 047. Threading and futures
+# 048. Threading and futures
 #
 # queue, Thread, Lock, Event, ThreadPoolExecutor, and as_completed.
 #
@@ -18,7 +18,7 @@ import threading
 box = []
 
 
-def work(n):
+def work(n: int) -> None:
     box.append(n)
 
 
@@ -34,7 +34,7 @@ lock = threading.Lock()
 n = 0
 
 
-def bump():
+def bump() -> None:
     global n
     with lock:
         n += 1
@@ -53,7 +53,7 @@ import threading
 ev = threading.Event()
 
 
-def go():
+def go() -> None:
     ev.wait(timeout=1)
     print("released")
 
@@ -67,7 +67,7 @@ t.join()
 from concurrent.futures import ThreadPoolExecutor
 
 
-def square(n):
+def square(n: int) -> int:
     return n * n
 
 
@@ -78,7 +78,7 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
-def work(n):
+def work(n: int) -> int:
     return n * 10
 
 
