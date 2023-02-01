@@ -24,7 +24,10 @@ print(sum(n * n for n in range(5)))
 
 
 # --- generators ---
-def countdown(n):
+from collections.abc import Iterator
+
+
+def countdown(n: int) -> Iterator[int]:
     while n > 0:
         yield n
         n -= 1
@@ -36,7 +39,10 @@ print(next(g), next(g))
 
 
 # --- yield from ---
-def chain(*iters):
+from collections.abc import Iterable
+
+
+def chain(*iters: Iterable[int | str]) -> Iterator[int | str]:
     for it in iters:
         yield from it
 
@@ -45,7 +51,10 @@ print(list(chain(range(2), "ab", [9])))
 
 
 # --- send ---
-def accumulator():
+from collections.abc import Generator
+
+
+def accumulator() -> Generator[int, int | None, None]:
     total = 0
     while True:
         n = yield total
