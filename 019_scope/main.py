@@ -8,10 +8,10 @@
 x = "global"
 
 
-def outer():
+def outer() -> None:
     x = "enclosing"
 
-    def inner():
+    def inner() -> None:
         print(x)
 
     inner()
@@ -25,7 +25,7 @@ print(x)
 count = 0
 
 
-def bump():
+def bump() -> None:
     global count
     count += 1
 
@@ -36,10 +36,13 @@ print(count)
 
 
 # --- nonlocal kw ---
-def make_counter():
+from collections.abc import Callable
+
+
+def make_counter() -> Callable[[], int]:
     n = 0
 
-    def inc():
+    def inc() -> int:
         nonlocal n
         n += 1
         return n
@@ -52,8 +55,8 @@ print(c(), c(), c())
 
 
 # --- closures ---
-def multiply_by(factor):
-    def scale(n):
+def multiply_by(factor: int) -> Callable[[int], int]:
+    def scale(n: int) -> int:
         return n * factor
 
     return scale
@@ -64,8 +67,8 @@ print(double(5), multiply_by(10)(3))
 
 
 # --- nested ---
-def sort_by_len(words):
-    def key(w):
+def sort_by_len(words: list[str]) -> list[str]:
+    def key(w: str) -> tuple[int, str]:
         return len(w), w
 
     return sorted(words, key=key)
@@ -75,7 +78,7 @@ print(sort_by_len(["pear", "fig", "apple"]))
 
 
 # --- recursion ---
-def fact(n):
+def fact(n: int) -> int:
     return 1 if n <= 1 else n * fact(n - 1)
 
 
