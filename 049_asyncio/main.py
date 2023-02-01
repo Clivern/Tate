@@ -1,4 +1,4 @@
-# 048. asyncio
+# 049. asyncio
 #
 # async/await, gather, tasks, Queue, and timeout.
 #
@@ -8,7 +8,7 @@
 import asyncio
 
 
-async def main():
+async def main() -> str:
     await asyncio.sleep(0)
     return "ok"
 
@@ -16,7 +16,7 @@ async def main():
 print(asyncio.run(main()))
 
 
-async def twice():
+async def twice() -> str:
     await asyncio.sleep(0)
     await asyncio.sleep(0)
     return "ok"
@@ -28,12 +28,12 @@ print(asyncio.run(twice()))
 import asyncio
 
 
-async def n(x):
+async def n(x: int) -> int:
     await asyncio.sleep(0)
     return x
 
 
-async def main():
+async def main() -> list[int]:
     return await asyncio.gather(n(1), n(2), n(3))
 
 
@@ -43,7 +43,7 @@ print(asyncio.run(main()))
 import asyncio
 
 
-async def main():
+async def main() -> int:
     t = asyncio.create_task(asyncio.sleep(0, result=7))
     return await t
 
@@ -54,7 +54,7 @@ print(asyncio.run(main()))
 import asyncio
 
 
-async def main():
+async def main() -> str:
     q = asyncio.Queue()
     await q.put("a")
     return await q.get()
@@ -66,7 +66,7 @@ print(asyncio.run(main()))
 import asyncio
 
 
-async def main():
+async def main() -> str:
     try:
         async with asyncio.timeout(0.01):
             await asyncio.sleep(0)
