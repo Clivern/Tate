@@ -1,11 +1,11 @@
-# 025. Exceptions
+# 026. Exceptions
 #
 # try/except/else/finally, raise, custom exceptions, and assert.
 #
 # Run: python 025_exceptions/main.py
 
 # --- exceptions ---
-def parse(s):
+def parse(s: str) -> int | None:
     try:
         return int(s)
     except ValueError as e:
@@ -17,7 +17,7 @@ print(parse("3"), parse("no"))
 
 
 # --- raise ---
-def must_positive(n):
+def must_positive(n: int) -> int:
     if n <= 0:
         raise ValueError("n must be > 0")
     return n
@@ -30,7 +30,7 @@ except ValueError as e:
 
 
 # --- finally ---
-def work(ok):
+def work(ok: bool) -> str:
     try:
         if not ok:
             raise RuntimeError("no")
@@ -47,7 +47,7 @@ except RuntimeError:
 
 
 # --- else try ---
-def load(s):
+def load(s: str) -> None:
     try:
         n = int(s)
     except ValueError:
@@ -66,7 +66,7 @@ class NotFound(Exception):
 
 
 class UserNotFound(NotFound):
-    def __init__(self, user_id):
+    def __init__(self, user_id: int) -> None:
         super().__init__(f"user {user_id} missing")
         self.user_id = user_id
 
@@ -78,7 +78,7 @@ except NotFound as e:
 
 
 # --- assert stmt ---
-def area(w, h):
+def area(w: int, h: int) -> int:
     assert w > 0 and h > 0, "sizes must be positive"
     return w * h
 
