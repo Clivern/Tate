@@ -1,15 +1,16 @@
-# 055. contextlib and weakref
+# 056. contextlib and weakref
 #
 # contextmanager, suppress, ExitStack, and weakref.
 #
 # Run: python 055_contextlib/main.py
 
 # --- contextlib ---
+from collections.abc import Iterator
 from contextlib import contextmanager
 
 
 @contextmanager
-def tag(name):
+def tag(name: str) -> Iterator[str]:
     print(f"<{name}>")
     try:
         yield name
