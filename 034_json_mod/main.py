@@ -1,4 +1,4 @@
-# 033. json
+# 034. json
 #
 # dumps/loads, indent, custom default, and JSON Lines.
 #
@@ -19,7 +19,7 @@ import json
 from datetime import date
 
 
-def default(o):
+def default(o: object) -> str:
     if isinstance(o, date):
         return o.isoformat()
     raise TypeError(type(o))
