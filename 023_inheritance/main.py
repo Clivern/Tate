@@ -6,12 +6,12 @@
 
 # --- inheritance ---
 class Animal:
-    def speak(self):
+    def speak(self) -> str:
         return "..."
 
 
 class Dog(Animal):
-    def speak(self):
+    def speak(self) -> str:
         return "woof"
 
 
@@ -21,12 +21,12 @@ print(d.speak(), isinstance(d, Animal), issubclass(Dog, Animal))
 
 # --- super ---
 class A:
-    def __init__(self):
+    def __init__(self) -> None:
         self.a = 1
 
 
 class B(A):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.b = 2
 
@@ -56,12 +56,14 @@ print([c.__name__ for c in D.__mro__])
 
 # --- multiple inherit ---
 class JSONMixin:
-    def to_json(self):
+    name: str
+
+    def to_json(self) -> dict[str, str]:
         return {"name": self.name}
 
 
 class User(JSONMixin):
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         self.name = name
 
 
@@ -72,7 +74,7 @@ print(User("Ada").to_json())
 class Point:
     __slots__ = ("x", "y")
 
-    def __init__(self, x, y):
+    def __init__(self, x: int, y: int) -> None:
         self.x = x
         self.y = y
 
