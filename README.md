@@ -6,7 +6,7 @@
 
 ## What's inside
 
-59 small Python programs, one topic each — from language basics through the standard library
+60 small Python programs, one topic each — from language basics through the standard library
 (no third-party packages yet).
 
 Each folder holds a commented `main.py` you can run on its own (Python 3.12+):
