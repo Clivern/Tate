@@ -1,4 +1,4 @@
-# 026. Typing
+# 027. Typing
 #
 # Annotations, dataclasses, enums, TypedDict, Protocol, ABC, generics, aliases, Literal,
 # Annotated, and NewType.
